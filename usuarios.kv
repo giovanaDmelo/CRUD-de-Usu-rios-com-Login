@@ -1,0 +1,205 @@
+ScreenManager:
+    LoginScreen:
+    CadastroScreen:
+    ListaScreen:
+    EditarScreen:
+    WelcomeScreen:
+
+<LoginScreen>:
+    name: "login"
+    email: email
+    senha: senha
+
+    BoxLayout:
+        orientation: "vertical"
+        padding: 20
+        spacing: 10
+
+        Label:
+            text: "Login"
+            font_size: 28
+
+        TextInput:
+            id: email
+            hint_text: "Email"
+            multiline: False
+
+        TextInput:
+            id: senha
+            hint_text: "Senha"
+            password: True
+            multiline: False
+
+        Button:
+            text: "Entrar"
+            background_normal: ""
+            background_color: 1, 0.4, 0.7, 1
+            on_release: root.login()
+
+        Button:
+            text: "Cadastrar"
+            background_normal: ""
+            background_color: 1, 0.4, 0.7, 1
+            on_release: app.root.current = "cadastro"
+
+
+<CadastroScreen>:
+    name: "cadastro"
+    nome: nome
+    email: email
+    senha: senha
+    senha_conf: senha_conf
+
+    BoxLayout:
+        orientation: "vertical"
+        padding: 20
+        spacing: 10
+
+        Label:
+            text: "Cadastro de Usuário"
+            font_size: 24
+
+        TextInput:
+            id: nome
+            hint_text: "Nome"
+            multiline: False
+
+        TextInput:
+            id: email
+            hint_text: "Email"
+            multiline: False
+
+        TextInput:
+            id: senha
+            hint_text: "Senha"
+            password: True
+            multiline: False
+
+        TextInput:
+            id: senha_conf
+            hint_text: "Confirme a senha"
+            password: True
+            multiline: False
+
+        Button:
+            text: "Salvar"
+            background_normal: ""
+            background_color: 1, 0.4, 0.7, 1
+            on_release: root.salvar()
+
+        Button:
+            text: "Voltar"
+            background_normal: ""
+            background_color: 1, 0.4, 0.7, 1
+            on_release: app.root.current = "login"
+
+
+<ListaScreen>:
+    name: "lista"
+    container: container
+    busca: busca
+
+    BoxLayout:
+        orientation: "vertical"
+        padding: 10
+        spacing: 10
+
+        BoxLayout:
+            size_hint_y: None
+            height: 40
+            spacing: 5
+
+            TextInput:
+                id: busca
+                hint_text: "Buscar usuário"
+                multiline: False
+
+            Button:
+                text: "Buscar"
+                background_normal: ""
+                background_color: 1, 0.4, 0.7, 1
+                on_release: root.listar_usuarios()
+
+        ScrollView:
+            BoxLayout:
+                id: container
+                orientation: "vertical"
+                size_hint_y: None
+                height: self.minimum_height
+                spacing: 5
+
+        Button:
+            text: "Cadastrar novo"
+            background_normal: ""
+            background_color: 1, 0.4, 0.7, 1
+            on_release: app.root.current = "cadastro"
+
+        Button:
+            text: "Voltar"
+            background_normal: ""
+            background_color: 1, 0.4, 0.7, 1
+            on_release: app.root.current = "login"
+
+
+<EditarScreen>:
+    name: "editar"
+    nome: nome
+    email: email
+    senha: senha
+
+    BoxLayout:
+        orientation: "vertical"
+        padding: 20
+        spacing: 10
+
+        Label:
+            text: "Editar Usuário"
+            font_size: 24
+
+        TextInput:
+            id: nome
+            hint_text: "Nome"
+            multiline: False
+
+        TextInput:
+            id: email
+            hint_text: "Email"
+            multiline: False
+
+        TextInput:
+            id: senha
+            hint_text: "Senha"
+            password: True
+            multiline: False
+
+        Button:
+            text: "Salvar"
+            background_normal: ""
+            background_color: 1, 0.4, 0.7, 1
+            on_release: root.salvar()
+
+        Button:
+            text: "Cancelar"
+            background_normal: ""
+            background_color: 1, 0.4, 0.7, 1
+            on_release: app.root.current = "lista"
+
+
+<WelcomeScreen>:
+    name: "welcome"
+
+    BoxLayout:
+        orientation: "vertical"
+        padding: 20
+        spacing: 10
+
+        Label:
+            id: label_bemvindo
+            text: "Bem-vindo!"
+            font_size: 26
+
+        Button:
+            text: "Sair"
+            background_normal: ""
+            background_color: 1, 0.4, 0.7, 1
+            on_release: app.root.current = "login"
